@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scalable Multi Telemetry Cross Layer Observability for Quantum Secure V2X Networks · HiPC 2026</title>
+  <meta name="description" content="HiPC 2026 paper by Rohit Bantupalli, Kartick Sutradhar and Bheemappa Halavar (IIIT Sri City): cross-layer, multi-telemetry observability with adaptive PQC activation and self-healing for quantum-secure V2X networks. Best Paper Award nominee.">
+  <meta property="og:title" content="Scalable Multi Telemetry Cross Layer Observability for Quantum Secure V2X Networks">
+  <meta property="og:description" content="HiPC 2026 · Best Paper Award nominee · R. Bantupalli, K. Sutradhar, B. Halavar (IIIT Sri City)">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://rohitbantupalli15.github.io/papers/hipc2026/fig1-architecture.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Scalable Multi Telemetry Cross Layer Observability for Quantum Secure V2X Networks">
+  <meta name="citation_author" content="Bantupalli, Rohit">
+  <meta name="citation_author" content="Sutradhar, Kartick">
+  <meta name="citation_author" content="Halavar, Bheemappa">
+  <meta name="citation_conference_title" content="IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://rohitbantupalli15.github.io/papers/hipc2026/bantupalli-hipc2026.pdf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23ff4f12'%3E%CF%88%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    /* page-only styles; colours, fonts and header come from the main style.css */
+    .pp { max-width: 900px; margin: 0 auto; padding: 56px 0 40px; }
+    .pp .meta { flex-wrap: wrap; }
+    .pp h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.05; letter-spacing: -.01em; margin: 20px 0 18px; }
+    .pp h1 em { color: var(--sig); }
+    .pp-authors { font-size: 1.08rem; }
+    .pp-authors b { font-weight: 500; }
+    .pp-aff { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); margin-top: 4px; }
+    .pp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; font-family: var(--mono); font-size: .76rem; }
+    .pp-tags span { border: 1.5px solid var(--ink); padding: 3px 10px; background: var(--paper); }
+    .pp-tags .star { background: var(--sig); border-color: var(--sig); color: #fff; }
+    .pp .links button {
+      text-decoration: none; padding: 7px 14px; border: 1.5px solid var(--ink);
+      background: var(--paper); transition: transform .15s, box-shadow .15s;
+    }
+    .pp .links button:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--sig); }
+    .pp-h { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; color: var(--ink-2); margin: 56px 0 12px;
+            display: flex; align-items: center; gap: 12px; }
+    .pp-h::after { content: ""; flex: 1; height: 1.5px; background: var(--ink); }
+    .pp-abs { font-size: 1.04rem; max-width: 70ch; }
+    .pp-fig { border: 1.5px solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); }
+    .pp-fig .lab-head { background: var(--paper); color: var(--ink); }
+    .pp-fig img { display: block; width: 100%; height: auto; padding: 14px; }
+    .pp-fig figcaption { border-top: 1.5px solid var(--ink); padding: 9px 14px; font-size: .86rem; background: var(--paper); color: var(--ink-2); }
+    .pp-res { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); background: var(--paper); }
+    .pp-res div { padding: 16px 16px 14px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    .pp-res div:nth-child(3n) { border-right: none; }
+    .pp-res div:nth-last-child(-n+3) { border-bottom: none; }
+    .pp-res b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.1rem; line-height: 1.05; }
+    .pp-res span { font-family: var(--mono); font-size: .74rem; color: var(--ink-2); }
+    .pp-res-note { font-size: .84rem; color: var(--ink-2); margin-top: 10px; }
+    .pp pre.bib { white-space: pre-wrap; word-break: break-word; }
+    .pp-notice { margin-top: 56px; padding: 14px 16px; border-left: 2px solid var(--sig); background: var(--paper);
+                 font-size: .78rem; color: var(--ink-2); line-height: 1.55; }
+    @media (max-width: 640px) {
+      .top nav a:not(.hot) { display: none; }
+      .pp { padding-top: 34px; }
+      .pp-res { grid-template-columns: 1fr 1fr; }
+      .pp-res div { border-right: 1.5px solid var(--ink) !important; border-bottom: 1.5px solid var(--ink) !important; }
+      .pp-res div:nth-child(2n) { border-right: none !important; }
+      .pp-res div:nth-last-child(-n+2) { border-bottom: none !important; }
+      .pp-fig { box-shadow: 5px 5px 0 var(--ink); }
+      .pp-fig .lab-head .hint { display: none; }
+      .pp-fig img { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../../">|ψ⟩ <span>rohit.bantupalli</span></a>
+  <nav>
+    <a href="#abstract">|abstract⟩</a>
+    <a href="#results">|results⟩</a>
+    <a href="#cite">|cite⟩</a>
+    <a href="../../#contact" class="hot">|contact⟩</a>
+  </nav>
+</header>
+
+<main>
+  <article class="pp">
+    <p class="meta"><span class="led"></span> HiPC 2026 · IEEE · Bengaluru, India</p>
+
+    <h1>Scalable Multi Telemetry Cross Layer Observability for <em>Quantum Secure</em> V2X Networks</h1>
+
+    <p class="pp-authors"><b>Rohit Bantupalli</b>, Kartick Sutradhar, Bheemappa Halavar</p>
+    <p class="pp-aff">Computer Science and Engineering Group · IIIT Sri City, India</p>
+
+    <div class="pp-tags">
+      <span class="star">★ Best Paper Award nominee</span>
+      <span>Accepted · 59 of 234 submissions</span>
+      <span>To appear in IEEE proceedings</span>
+    </div>
+
+    <div class="links">
+      <a href="bantupalli-hipc2026.pdf" target="_blank" rel="noopener">PDF ↓</a>
+      <button type="button" id="copybib">Copy BibTeX</button>
+      <a href="mailto:rohit.b@iiits.in?subject=HiPC%202026%20paper">Email me ↗</a>
+      <a href="../../">Homepage ↗</a>
+    </div>
+
+    <h2 class="pp-h" id="abstract">ABSTRACT</h2>
+    <p class="pp-abs">
+      Future vehicular communication systems must address both the scalability demands of intelligent transportation
+      networks and the emerging threats posed by quantum-capable adversaries. While Post-Quantum Cryptography (PQC)
+      offers resistance against quantum attacks, operating it continuously across large-scale Vehicle-to-Everything (V2X)
+      infrastructures can introduce substantial computational and communication overheads. This paper presents a scalable
+      cross-layer observability architecture for quantum-secure V2X networks that combines multi-telemetry anomaly
+      correlation with adaptive self-healing to enable context-aware PQC activation. The framework continuously monitors
+      the quality of quantum communication, resource utilization, authentication latency, end-to-end delay, and packet
+      delivery performance. An Isolation Forest based anomaly detector is enhanced with a cross-layer correlation engine
+      that combines information from multiple network layers to improve attack detection while minimizing unnecessary
+      security reconfiguration. The architecture is evaluated with a simulation framework that incorporates quantum channel
+      disturbances, distributed denial-of-service saturation attacks, and routing-layer failures on networks of 100 to 5000
+      vehicles. The proposed framework performs consistently better than a static security baseline, achieving precision
+      above 92%, recall close to 60%, and F1-scores of up to 0.731, while maintaining packet delivery ratios above 96% at
+      every network scale and keeping detection latency low.
+    </p>
+
+    <h2 class="pp-h">FIGURE</h2>
+    <figure class="pp-fig">
+      <div class="lab-head"><span>FIG. 1 — framework architecture</span><span class="hint">tap to enlarge</span></div>
+      <a href="fig1-architecture.png" target="_blank" rel="noopener"><img src="fig1-architecture.png" alt="Architecture: telemetry (QBER, CPU utilization, authentication latency, end-to-end delay, PDR) from the V2X environment flows into an observability layer, then StandardScaler, Isolation Forest and multi-telemetry correlation; a confirmed attack triggers dynamic PQC activation, recovery actions and state monitoring, while normal operation stays in QKD mode." width="2104" height="380" loading="lazy"></a>
+      <figcaption>Telemetry from vehicles, RSUs, edge nodes and cloud services is correlated across layers. A confirmed attack switches on PQC and self-healing; otherwise the network stays in its lighter QKD mode.</figcaption>
+    </figure>
+
+    <h2 class="pp-h" id="results">KEY RESULTS</h2>
+    <div class="pp-res">
+      <div><b>&gt;92%</b><span>precision</span></div>
+      <div><b>0.731</b><span>best F1-score</span></div>
+      <div><b>≈1.8–2×</b><span>F1 vs Isolation Forest alone</span></div>
+      <div><b>&gt;96%</b><span>packet delivery ratio</span></div>
+      <div><b>3–11 ms</b><span>mean time to detection</span></div>
+      <div><b>100–5000</b><span>vehicles simulated</span></div>
+    </div>
+    <p class="pp-res-note">Ablation: adding the cross-layer correlation Γ(t) lifts F1 from 0.366–0.402 (Isolation Forest only) to 0.716–0.731 across all network sizes. Mean time to recovery stays within 107–114 ms.</p>
+
+    <h2 class="pp-h" id="cite">CITE</h2>
+<pre class="bib" id="bib">@inproceedings{bantupalli2026hipc,
+  title     = {Scalable Multi Telemetry Cross Layer Observability for Quantum Secure {V2X} Networks},
+  author    = {Bantupalli, Rohit and Sutradhar, Kartick and Halavar, Bheemappa},
+  booktitle = {IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)},
+  year      = {2026},
+  note      = {To appear}
+}</pre>
+
+    <p class="pp-notice">
+      This is the authors' accepted manuscript. The final version will appear in the HiPC 2026 proceedings on IEEE Xplore,
+      and its DOI will be added here once it is published.<br>
+      © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses,
+      in any current or future media, including reprinting/republishing this material for advertising or promotional
+      purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any
+      copyrighted component of this work in other works.
+    </p>
+  </article>
+</main>
+
+<footer>
+  <span>© 2026 Rohit Bantupalli</span>
+  <span>scanned from a QR code? welcome · |ψ⟩</span>
+</footer>
+
+<script>
+  document.getElementById("copybib").addEventListener("click", function () {
+    var b = this, t = document.getElementById("bib").textContent;
+    var done = function () { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy BibTeX"; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { location.hash = "cite"; });
+    else location.hash = "cite";
+  });
+</script>
+</body>
+</html>
